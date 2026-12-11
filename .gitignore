@@ -1,0 +1,21 @@
+# Local environments and credentials
+.venv/
+.venv-*/
+.env
+
+# Python and notebook artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Local experiment outputs
+runs/
+runs_debug/
+runs_smoke/
+logs/
+
+# OS/editor noise
+.DS_Store
+.idea/
+.vscode/

@@ -1,0 +1,14 @@
+# Scaling model: ρ ∈ {0, 0.001, 0.003, 0.01, 1} × seeds {0, 1} + ρ = 0.5 × seeds {0, 1} (seed 0 from the LR sweep)
+# Final training configuration for the Qwen3 1.7B experiment.
+model:
+  name: qwen3-1.7b
+  hf_id: Qwen/Qwen3-1.7B
+  path: null
+  chat_template_kwargs: {enable_thinking: false}
+  eot_token: "<|im_end|>"
+train:
+  lr: 5.0e-6                              # same as Qwen3-4B (decided 2026-12-04, plan §18)
+  micro_quartets: 16
+  gradient_checkpointing: true            # off ran out of memory on 4B; re-test before turning it off here
+eval:
+  batch_quartets: 32
